@@ -95,7 +95,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:36px;cursor:point
 .play-btn{background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px}
 
 /* estimator */
-.estimator{margin-top:22px;background:var(--ink);color:#E9ECF2;border-radius:20px;padding:26px}
+.estimator{margin-top:22px;background:var(--ink);color:#E9ECF2;border-radius:20px;padding:26px;scroll-margin-bottom:120px}
 .estimator h3{font-size:26px;color:#fff}
 .estimator .mono{color:#A9B2C2}
 .est-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
@@ -103,6 +103,16 @@ input[type=range]{width:100%;accent-color:var(--accent);height:36px;cursor:point
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{border:1px solid #3A4254;background:#1B1F2A;color:#E9ECF2;border-radius:999px;padding:10px 16px;font-weight:600;min-height:44px;transition:all .15s}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+/* large option rows — big rectangular full-width buttons, no small pills */
+.opt-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;border:1px solid #3A4254;background:#1B1F2A;color:#E9ECF2;border-radius:4px;padding:22px 22px;min-height:84px;transition:background .15s,border-color .15s}
+.opt-row:hover{border-color:#5A6478}
+.opt-row .opt-label{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:23px;line-height:1.15;letter-spacing:-.01em}
+.opt-row .opt-desc{display:block;margin-top:5px;font-size:16px;line-height:1.4;color:#A9B2C2}
+.opt-row .opt-mark{flex:none;width:30px;height:30px;border:1.5px solid #5A6478;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;color:transparent}
+.opt-row.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt-row.active .opt-desc{color:#D9D7FF}
+.opt-row.active .opt-mark{border-color:#fff;background:#fff;color:var(--accent);font-weight:800}
 .est-result{margin-top:20px;background:#1B1F2A;border:1px solid #2C3342;border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
 .est-result .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(28px,4vw,40px);color:#fff;line-height:1}
 .est-bar{height:10px;background:#2C3342;border-radius:99px;overflow:hidden;margin-top:14px}
@@ -154,8 +164,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:36px;cursor:point
 .finder h3{font-size:28px}
 .quiz-q{margin-top:20px}
 .quiz-q p{font-weight:700;margin:0 0 4px}
-.finder .chip{background:#fff;color:var(--ink);border-color:var(--line2)}
-.finder .chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.finder .opt-row{background:#fff;color:var(--ink);border-color:var(--line2)}
+.finder .opt-row:hover{border-color:var(--accent)}
+.finder .opt-row .opt-desc{color:var(--muted)}
+.finder .opt-row .opt-mark{border-color:var(--line2)}
+.finder .opt-row.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.finder .opt-row.active .opt-desc{color:#D9D7FF}
+.finder .opt-row.active .opt-mark{border-color:#fff}
 .finder-result{margin-top:22px;background:#fff;border-radius:14px;padding:18px 20px;display:none}
 .finder-result.show{display:block}
 .finder-result .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px}
@@ -253,9 +268,10 @@ footer a{text-decoration:none;padding:6px 0;display:inline-block}
 footer .mono{color:#fff}
 .disclaimer{border-top:1px solid #2C3342;padding-top:22px;margin-top:34px;font-size:13.5px;max-width:760px}
 
-.sticky-cta{position:fixed;left:16px;right:16px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:none}
+.sticky-cta{position:fixed;left:16px;right:16px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:none;transition:transform .3s ease,opacity .3s ease}
+.sticky-cta.hidden{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
 .sticky-cta a{display:flex;justify-content:center;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:16px;border-radius:14px;box-shadow:0 14px 34px rgba(58,53,200,.4)}
-@media(max-width:700px){.sticky-cta{display:block}body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}section{padding:52px 0}}
+@media(max-width:700px){.sticky-cta{display:block}body{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}section{padding:52px 0}.hero{padding-bottom:112px}.estimator{padding:22px 18px 30px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track{animation:none}
@@ -344,18 +360,18 @@ footer .mono{color:#fff}
         <div class="est-grid">
           <div>
             <div class="mono">Your goal</div>
-            <div class="chip-row" id="goalRow">
-              <button class="chip" data-mult="0.9" type="button">Natural &amp; soft</button>
-              <button class="chip active" data-mult="1" type="button">Balanced density</button>
-              <button class="chip" data-mult="1.12" type="button">Maximum coverage</button>
+            <div class="opt-list" id="goalRow" role="group" aria-label="Your goal">
+              <button class="opt-row" data-mult="0.9" type="button" aria-pressed="false"><span><span class="opt-label">Natural &amp; soft</span><span class="opt-desc">Softer hairline, fewer grafts</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+              <button class="opt-row active" data-mult="1" type="button" aria-pressed="true"><span><span class="opt-label">Balanced density</span><span class="opt-desc">Even coverage — the usual starting point</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+              <button class="opt-row" data-mult="1.12" type="button" aria-pressed="false"><span><span class="opt-label">Maximum coverage</span><span class="opt-desc">Densest look, more grafts</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
             </div>
           </div>
           <div>
             <div class="mono">Hair thickness</div>
-            <div class="chip-row" id="hairRow">
-              <button class="chip" data-mult="1.08" type="button">Fine</button>
-              <button class="chip active" data-mult="1" type="button">Medium</button>
-              <button class="chip" data-mult="0.94" type="button">Coarse</button>
+            <div class="opt-list" id="hairRow" role="group" aria-label="Hair thickness">
+              <button class="opt-row" data-mult="1.08" type="button" aria-pressed="false"><span><span class="opt-label">Fine</span><span class="opt-desc">Needs a few more grafts for coverage</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+              <button class="opt-row active" data-mult="1" type="button" aria-pressed="true"><span><span class="opt-label">Medium</span><span class="opt-desc">Average thickness, standard estimate</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+              <button class="opt-row" data-mult="0.94" type="button" aria-pressed="false"><span><span class="opt-label">Coarse</span><span class="opt-desc">Thicker strands cover more per graft</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
             </div>
           </div>
         </div>
@@ -423,20 +439,20 @@ footer .mono{color:#fff}
       <div class="mono">Method finder · 3 taps</div>
       <h3>Which method sounds like you?</h3>
       <div class="quiz-q"><p>1. How do you wear the back and sides?</p>
-        <div class="chip-row" data-q="0">
-          <button class="chip" data-scores="fue:2,dhi:2" type="button">Short / faded</button>
-          <button class="chip" data-scores="fut:2,fue:1" type="button">Medium to long</button>
+        <div class="opt-list" data-q="0">
+          <button class="opt-row" data-scores="fue:2,dhi:2" type="button" aria-pressed="false"><span><span class="opt-label">Short / faded</span><span class="opt-desc">Back and sides kept tight</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+          <button class="opt-row" data-scores="fut:2,fue:1" type="button" aria-pressed="false"><span><span class="opt-label">Medium to long</span><span class="opt-desc">Enough length to cover the donor area</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
         </div></div>
       <div class="quiz-q"><p>2. How large is the area to cover?</p>
-        <div class="chip-row" data-q="1">
-          <button class="chip" data-scores="dhi:2,fue:1" type="button">Hairline / defined zone</button>
-          <button class="chip" data-scores="fut:2,fue:1" type="button">Large area, front to crown</button>
+        <div class="opt-list" data-q="1">
+          <button class="opt-row" data-scores="dhi:2,fue:1" type="button" aria-pressed="false"><span><span class="opt-label">Hairline / defined zone</span><span class="opt-desc">One focused area to restore</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+          <button class="opt-row" data-scores="fut:2,fue:1" type="button" aria-pressed="false"><span><span class="opt-label">Large area, front to crown</span><span class="opt-desc">Coverage across the whole top</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
         </div></div>
       <div class="quiz-q"><p>3. What matters most?</p>
-        <div class="chip-row" data-q="2">
-          <button class="chip" data-scores="fue:2,dhi:1" type="button">No linear scar</button>
-          <button class="chip" data-scores="fut:2" type="button">Most grafts in one session</button>
-          <button class="chip" data-scores="dhi:2" type="button">Precise density &amp; angle</button>
+        <div class="opt-list" data-q="2">
+          <button class="opt-row" data-scores="fue:2,dhi:1" type="button" aria-pressed="false"><span><span class="opt-label">No linear scar</span><span class="opt-desc">Keep short hairstyles an option</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+          <button class="opt-row" data-scores="fut:2" type="button" aria-pressed="false"><span><span class="opt-label">Most grafts in one session</span><span class="opt-desc">Maximum coverage in a single day</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
+          <button class="opt-row" data-scores="dhi:2" type="button" aria-pressed="false"><span><span class="opt-label">Precise density &amp; angle</span><span class="opt-desc">Pen-controlled placement, graft by graft</span></span><span class="opt-mark" aria-hidden="true">✓</span></button>
         </div></div>
       <div class="finder-result" id="finderResult" role="status"></div>
     </div>
@@ -713,9 +729,9 @@ function updateEstimate(){
 function chipGroup(id,cb){
   var row=$(id);
   row.addEventListener("click",function(e){
-    var b=e.target.closest(".chip");if(!b)return;
-    $$("#"+row.id+" .chip").forEach(function(c){c.classList.remove("active")});
-    b.classList.add("active");cb(b);
+    var b=e.target.closest(".opt-row");if(!b)return;
+    $$("#"+row.id+" .opt-row").forEach(function(c){c.classList.remove("active");c.setAttribute("aria-pressed","false")});
+    b.classList.add("active");b.setAttribute("aria-pressed","true");cb(b);
   });
 }
 chipGroup("#goalRow",function(b){goalMult=parseFloat(b.dataset.mult);updateEstimate();updateSummary()});
@@ -803,11 +819,11 @@ setMethod("fue");
 
 /* method finder quiz */
 var quizAnswers=[null,null,null];
-$$(".finder .chip-row").forEach(function(row){
+$$(".finder .opt-list").forEach(function(row){
   row.addEventListener("click",function(e){
-    var b=e.target.closest(".chip");if(!b)return;
-    row.querySelectorAll(".chip").forEach(function(c){c.classList.remove("active")});
-    b.classList.add("active");
+    var b=e.target.closest(".opt-row");if(!b)return;
+    row.querySelectorAll(".opt-row").forEach(function(c){c.classList.remove("active");c.setAttribute("aria-pressed","false")});
+    b.classList.add("active");b.setAttribute("aria-pressed","true");
     quizAnswers[parseInt(row.dataset.q,10)]=b.dataset.scores;
     if(quizAnswers.every(Boolean)){
       var score={fue:0,fut:0,dhi:0};
@@ -1010,6 +1026,19 @@ if("IntersectionObserver" in window&&!reduced){
   $$(".reveal").forEach(function(el){io.observe(el)});
 }else{
   $$(".reveal").forEach(function(el){el.classList.add("in")});
+}
+
+/* sticky CTA steps aside while the estimator or booking form is on screen,
+   so it can never cover the adjusted estimate numbers */
+var stickyCta=$(".sticky-cta");
+if(stickyCta&&"IntersectionObserver" in window){
+  var ctaBlockers=$$(".estimator,#consult"),ctaVisible={};
+  var ctaIo=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ctaVisible[en.target.id||"estimator"]=en.isIntersecting});
+    var blocked=Object.keys(ctaVisible).some(function(k){return ctaVisible[k]});
+    stickyCta.classList.toggle("hidden",blocked);
+  },{threshold:.08});
+  ctaBlockers.forEach(function(el){ctaIo.observe(el)});
 }
 
 setStage(3);
